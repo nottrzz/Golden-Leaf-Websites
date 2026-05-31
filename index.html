@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PT Golden Leaf Tbk. | Roll Your Own Tobacco</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{
+    primary:'#8B1A1A',
+    primaryDark:'#6B1212',
+    primaryLight:'#A52020',
+    gold:'#C8A96E',
+    goldDark:'#A8893E',
+    cream:'#FDF8F0',
+    dark:'#1a1a1a',
+    muted:'#666',
+  },
+  fontFamily:{
+    sans:['Open Sans','system-ui','sans-serif'],
+    serif:['Merriweather','Georgia','serif'],
+  }
+}}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Open Sans',sans-serif;color:#333;background:#fff;overflow-x:hidden;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#f1f1f1;}
+::-webkit-scrollbar-thumb{background:#8B1A1A;border-radius:3px;}
+
+/* Top bar */
+#topbar{background:#8B1A1A;color:#fff;font-size:0.75rem;padding:6px 0;border-bottom:2px solid #6B1212;}
+
+/* Navbar */
+#navbar{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.08);position:sticky;top:0;z-index:1000;transition:all .3s;}
+#navbar.scrolled{box-shadow:0 4px 20px rgba(0,0,0,0.12);}
+
+/* Dropdown */
+.nav-item{position:relative;}
+.nav-item:hover .dropdown{display:block;}
+.dropdown{display:none;position:absolute;top:100%;left:0;min-width:220px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.12);border-top:3px solid #8B1A1A;z-index:999;}
+.dropdown a{display:block;padding:10px 18px;font-size:0.82rem;color:#333;text-decoration:none;border-bottom:1px solid #f5f5f5;transition:all .2s;}
+.dropdown a:hover{background:#FDF8F0;color:#8B1A1A;padding-left:24px;}
+.sub-dropdown{position:relative;}
+.sub-dropdown:hover .sub-menu{display:block;}
+.sub-menu{display:none;position:absolute;left:100%;top:0;min-width:180px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.12);border-top:3px solid #8B1A1A;}
+.sub-menu a{display:block;padding:10px 18px;font-size:0.8rem;color:#333;text-decoration:none;border-bottom:1px solid #f5f5f5;}
+.sub-menu a:hover{background:#FDF8F0;color:#8B1A1A;}
+
+/* Hero Slider */
+.slider-container{position:relative;width:100%;height:580px;overflow:hidden;}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;display:flex;align-items:center;}
+.slide.active{opacity:1;}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease;}
+.slide.active .slide-bg{transform:scale(1.05);}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(139,26,26,0.75) 0%,rgba(139,26,26,0.4) 50%,transparent 100%);}
+.slide-content{position:relative;z-index:2;color:#fff;padding:0 80px;max-width:640px;}
+.slide-eyebrow{font-size:0.75rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.8);margin-bottom:12px;font-weight:400;}
+.slide-title{font-family:'Merriweather',serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;font-weight:700;margin-bottom:14px;text-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.slide-title span{color:#C8A96E;}
+.slide-sub{font-size:1rem;font-weight:300;opacity:0.88;margin-bottom:28px;line-height:1.7;}
+.slider-nav{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10;}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:all .3s;border:none;padding:0;}
+.slider-dot.active{background:#fff;width:24px;border-radius:4px;}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:50%;color:#fff;font-size:1.1rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.slider-arrow:hover{background:rgba(139,26,26,0.8);border-color:#8B1A1A;}
+.slider-prev{left:24px;}
+.slider-next{right:24px;}
+
+/* Section title style */
+.section-title{font-family:'Merriweather',serif;font-size:1.9rem;color:#8B1A1A;font-weight:700;margin-bottom:10px;}
+.section-divider{width:56px;height:3px;background:#C8A96E;margin-bottom:20px;}
+
+/* About section */
+.about-image{position:relative;}
+.about-image::before{content:'';position:absolute;top:-16px;left:-16px;right:16px;bottom:16px;border:2px solid #C8A96E;z-index:0;border-radius:2px;}
+.about-image img{position:relative;z-index:1;}
+
+/* Brand/product cards */
+.product-card{background:#fff;border:1px solid #e8e0d5;border-radius:4px;overflow:hidden;transition:all .35s cubic-bezier(.16,1,.3,1);cursor:pointer;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(139,26,26,0.12);border-color:#C8A96E;}
+.product-card img{width:100%;aspect-ratio:1;object-fit:cover;background:#f8f4ee;}
+.product-card-body{padding:14px 16px 16px;}
+.product-card-title{font-weight:600;font-size:0.88rem;color:#1a1a1a;margin-bottom:4px;}
+.product-card-weight{font-size:0.75rem;color:#888;margin-bottom:10px;}
+.product-card-price{font-size:1rem;color:#8B1A1A;font-weight:700;}
+.product-card-orig{font-size:0.75rem;color:#aaa;text-decoration:line-through;margin-left:8px;}
+.add-cart-btn{width:100%;margin-top:10px;padding:8px;font-size:0.78rem;font-weight:600;background:#8B1A1A;color:#fff;border:none;border-radius:2px;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;transition:background .2s;}
+.add-cart-btn:hover{background:#6B1212;}
+.add-cart-btn.added{background:#2d7a45;}
+
+/* Stats strip */
+.stats-strip{background:#8B1A1A;color:#fff;}
+.stat-item{text-align:center;padding:32px 20px;}
+.stat-number{font-family:'Merriweather',serif;font-size:2.4rem;font-weight:700;color:#C8A96E;line-height:1;}
+.stat-label{font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.75;margin-top:6px;}
+
+/* Visi Misi */
+.vm-card{border-left:4px solid #C8A96E;padding:20px 24px;background:#FDF8F0;margin-bottom:12px;}
+.vm-card h4{font-family:'Merriweather',serif;color:#8B1A1A;margin-bottom:8px;font-size:0.95rem;}
+
+/* Brand logos (placeholder box) */
+.brand-box{background:#f8f4ee;border:1px solid #e8e0d5;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;aspect-ratio:1;transition:all .3s;}
+.brand-box:hover{border-color:#C8A96E;background:#FDF8F0;}
+.brand-box .brand-emoji{font-size:2.5rem;margin-bottom:8px;}
+.brand-box .brand-name{font-size:0.78rem;font-weight:600;color:#8B1A1A;text-align:center;letter-spacing:0.05em;}
+.brand-box .brand-weight{font-size:0.7rem;color:#999;margin-top:2px;}
+
+/* News card */
+.news-card{border-bottom:1px solid #e8e0d5;padding:20px 0;display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:start;}
+.news-card:last-child{border-bottom:none;}
+.news-date{background:#8B1A1A;color:#fff;text-align:center;padding:8px;border-radius:2px;font-size:0.75rem;}
+.news-date-day{font-family:'Merriweather',serif;font-size:1.4rem;font-weight:700;line-height:1;}
+
+/* Sidebar */
+.sidebar-section{margin-bottom:28px;}
+.sidebar-title{font-size:0.8rem;letter-spacing:0.18em;text-transform:uppercase;color:#8B1A1A;font-weight:700;border-bottom:2px solid #C8A96E;padding-bottom:8px;margin-bottom:14px;}
+.cat-link{display:block;padding:7px 0;font-size:0.83rem;color:#444;border-bottom:1px solid #f0ebe3;text-decoration:none;transition:color .2s;}
+.cat-link:hover{color:#8B1A1A;padding-left:6px;}
+.cat-link span{float:right;color:#888;font-size:0.75rem;}
+
+/* Contact section */
+.contact-card{background:#fff;border:1px solid #e8e0d5;border-radius:4px;padding:28px;text-align:center;transition:all .3s;}
+.contact-card:hover{border-color:#C8A96E;box-shadow:0 8px 24px rgba(139,26,26,0.08);}
+.contact-icon{font-size:2rem;margin-bottom:12px;}
+.contact-card h4{font-family:'Merriweather',serif;color:#8B1A1A;font-size:0.9rem;margin-bottom:6px;}
+.contact-card p{font-size:0.83rem;color:#666;line-height:1.7;}
+
+/* Footer */
+footer{background:#1a1a1a;color:#ccc;}
+.footer-widget h5{color:#C8A96E;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;border-bottom:1px solid #333;padding-bottom:10px;margin-bottom:14px;}
+.footer-link{display:block;color:#aaa;font-size:0.8rem;padding:3px 0;text-decoration:none;transition:color .2s;}
+.footer-link:hover{color:#C8A96E;}
+.footer-bottom{background:#111;border-top:1px solid #2a2a2a;padding:14px 0;font-size:0.75rem;color:#666;text-align:center;}
+
+/* Cart sidebar */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.cart-overlay.open{opacity:1;pointer-events:auto;}
+.cart-drawer{position:fixed;top:0;right:-100%;width:min(400px,95vw);height:100%;background:#fff;z-index:2001;transition:right .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,0.15);}
+.cart-drawer.open{right:0;}
+.cart-header{background:#8B1A1A;color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;}
+.cart-header h3{font-size:1rem;font-weight:600;letter-spacing:0.05em;}
+.cart-close{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;opacity:0.8;transition:opacity .2s;}
+.cart-close:hover{opacity:1;}
+.cart-items{flex:1;overflow-y:auto;padding:16px;}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #f0ebe3;align-items:start;}
+.cart-item-img{width:56px;height:56px;background:#f8f4ee;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;border:1px solid #e8e0d5;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-weight:600;font-size:0.85rem;color:#1a1a1a;line-height:1.4;}
+.cart-item-weight{font-size:0.72rem;color:#888;margin-top:2px;}
+.cart-item-price{font-size:0.88rem;color:#8B1A1A;font-weight:700;margin-top:4px;}
+.qty-control{display:flex;align-items:center;gap:6px;margin-top:8px;}
+.qty-btn{width:24px;height:24px;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;border-radius:2px;transition:all .2s;}
+.qty-btn:hover{background:#8B1A1A;color:#fff;border-color:#8B1A1A;}
+.qty-num{font-size:0.85rem;font-weight:600;width:24px;text-align:center;}
+.cart-footer{padding:16px 20px;border-top:2px solid #f0ebe3;background:#FDF8F0;}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.cart-total-label{font-size:0.85rem;color:#666;font-weight:500;}
+.cart-total-amount{font-family:'Merriweather',serif;font-size:1.3rem;color:#8B1A1A;font-weight:700;}
+.cart-note{font-size:0.72rem;color:#888;margin-bottom:14px;line-height:1.6;background:#fff;padding:8px 10px;border-radius:2px;border:1px solid #e8e0d5;}
+.checkout-btn{width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:2px;font-weight:700;font-size:0.85rem;cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.checkout-btn:hover{background:#128C7E;transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,211,102,0.3);}
+
+/* Toast */
+@keyframes toastSlide{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes toastOut{from{transform:translateX(0);opacity:1}to{transform:translateX(110%);opacity:0}}
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:#2d7a45;color:#fff;padding:12px 20px;border-radius:2px;font-size:0.83rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,0.15);animation:toastSlide .4s cubic-bezier(.16,1,.3,1) forwards;}
+.toast.out{animation:toastOut .3s ease forwards;}
+
+/* Breadcrumb */
+.breadcrumb{background:#f8f4ee;border-bottom:1px solid #e8e0d5;padding:10px 0;font-size:0.78rem;color:#888;}
+.breadcrumb a{color:#8B1A1A;text-decoration:none;}
+.breadcrumb a:hover{text-decoration:underline;}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+
+/* Mobile nav */
+.mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.1);z-index:999;max-height:80vh;overflow-y:auto;}
+.mobile-menu.open{display:block;}
+.mobile-link{display:block;padding:12px 20px;font-size:0.85rem;color:#333;border-bottom:1px solid #f5f5f5;text-decoration:none;}
+.mobile-link:hover,.mobile-link.active{color:#8B1A1A;background:#FDF8F0;}
+
+/* Red accent bar on section */
+.accent-bar::before{content:'';display:block;width:56px;height:3px;background:#C8A96E;margin-bottom:14px;}
+
+@media(max-width:768px){
+  .slider-container{height:380px;}
+  .slide-content{padding:0 24px;}
+  .slider-arrow{display:none;}
+  .stat-number{font-size:1.8rem;}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef,useCallback}=React;
+
+const WA='6281779802449';
+const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+
+// ── DATA ──────────────────────────────────────────────────────────────
+const slides=[
+  {bg:'linear-gradient(135deg,#3d0e0e 0%,#7a1a1a 40%,#a85c2a 100%)',eyebrow:'PT Golden Leaf Tbk.',title:<>Roll Your Own<br/><span>High Quality Tobacco</span></>,sub:'Tembakau Iris Pilihan Terbaik dari Bumi Nusantara',cta:'Lihat Produk',link:'produk'},
+  {bg:'linear-gradient(135deg,#1a3d1a 0%,#2d6b2d 40%,#8B1A1A 100%)',eyebrow:'Golden Leaf — Since 2010',title:<>The Finest<br/><span>Roll Your Own</span></>,sub:'Dipilih dari perkebunan terbaik Temanggung, Madura, dan Lombok',cta:'Profil Perusahaan',link:'tentang'},
+  {bg:'linear-gradient(135deg,#1a1a3d 0%,#2d3d6b 40%,#8B1A1A 100%)',eyebrow:'Ekspor ke 12 Negara',title:<>Kualitas Dunia<br/><span>Dari Indonesia</span></>,sub:'Produk kami telah dipercaya pelanggan di Asia, Eropa, dan Timur Tengah',cta:'Hubungi Kami',link:'kontak'},
+  {bg:'linear-gradient(135deg,#3d2a0e 0%,#8b5e1a 50%,#3d0e0e 100%)',eyebrow:'Tembakau Premium',title:<>Warisan Rasa<br/><span>Turun-Temurun</span></>,sub:'Proses tradisional selama 60 tahun menghasilkan karakter tembakau yang tak tertandingi',cta:'Rekam Jejak',link:'tentang'},
+];
+
+const categories=[
+  {id:'all',label:'Semua Produk'},
+  {id:'25g',label:'25 Gram'},
+  {id:'35g',label:'35 Gram'},
+  {id:'bulk',label:'2500 Gram'},
+  {id:'ekspor',label:'Ekspor'},
+];
+
+const products=[
+  {id:1,name:'Rajangan Emas',weight:'35 Gr',price:18500,orig:null,cat:'35g',emoji:'🍂',badge:'Best Seller',desc:'Rajangan halus dari Temanggung, aroma khas earthy dengan sentuhan rempah alami.'},
+  {id:2,name:'Daun Emas Original',weight:'35 Gr',price:17000,orig:20000,cat:'35g',emoji:'🌾',badge:'Promo',desc:'Tembakau Virginia pilihan, rasa ringan dan manis alami dari Lombok Timur.'},
+  {id:3,name:'Kuda Emas',weight:'35 Gr',price:16500,orig:null,cat:'35g',emoji:'🍁',badge:null,desc:'Blend klasik tembakau Madura dengan proses air-cured 45 hari.'},
+  {id:4,name:'Sagu Premium',weight:'35 Gr',price:15000,orig:null,cat:'35g',emoji:'🌿',badge:null,desc:'Tembakau ringan populer untuk penggunaan sehari-hari.'},
+  {id:5,name:'Manna Gold',weight:'35 Gr',price:19000,orig:22000,cat:'35g',emoji:'⭐',badge:'Promo',desc:'Formula spesial dengan tambahan rempah pilihan yang memperkaya cita rasa.'},
+  {id:6,name:'Pohon Emas',weight:'25 Gr',price:13500,orig:null,cat:'25g',emoji:'🌱',badge:'New',desc:'Pilihan ekonomis tanpa mengorbankan kualitas, cocok untuk pemula.'},
+  {id:7,name:'Bunga Nusantara',weight:'25 Gr',price:12500,orig:null,cat:'25g',emoji:'🌸',badge:null,desc:'Aroma floral yang lembut dari tembakau shadow-grown Sumatera Utara.'},
+  {id:8,name:'Silver Leaf',weight:'25 Gr',price:14000,orig:16000,cat:'25g',emoji:'🥈',badge:'Promo',desc:'Tembakau Virginia murni flue-cured, tubuh ringan untuk penikmat kasual.'},
+  {id:9,name:'Kasturi Reserve',weight:'25 Gr',price:22000,orig:null,cat:'25g',emoji:'🏺',badge:'Premium',desc:'Aged 12 bulan dalam toples keramik, kompleksitas rasa tertinggi.'},
+  {id:10,name:'Bulk Rajangan',weight:'2500 Gr',price:950000,orig:1200000,cat:'bulk',emoji:'📦',badge:'Hemat',desc:'Paket ekonomis 2.5kg untuk kebutuhan besar atau reseller.'},
+  {id:11,name:'Export Grade A',weight:'2500 Gr',price:1350000,orig:null,cat:'bulk',emoji:'🌍',badge:'Ekspor',desc:'Grade A untuk pasar ekspor, standar internasional.'},
+  {id:12,name:'Oriental Export',weight:'35 Gr',price:25000,orig:null,cat:'ekspor',emoji:'✈️',badge:'Ekspor',desc:'Formula khusus pasar Asia Timur, aroma dan rasa yang disesuaikan.'},
+];
+
+const news=[
+  {day:'15',month:'Mei',year:'2025',title:'Golden Leaf Raih Penghargaan SNI Award 2025',desc:'Perseroan mendapatkan pengakuan atas konsistensi kualitas produk tembakau iris nasional.'},
+  {day:'02',month:'Apr',year:'2025',title:'Ekspansi Pasar ke Malaysia dan Singapura',desc:'Golden Leaf resmi masuk pasar Asia Tenggara dengan produk ekspor grade premium.'},
+  {day:'18',month:'Mar',year:'2025',title:'Peluncuran Varian Baru: Kasturi Reserve',desc:'Varian aged 12 bulan hadir untuk memenuhi permintaan segmen premium yang terus meningkat.'},
+  {day:'05',month:'Jan',year:'2025',title:'Kemitraan dengan 200 Petani Temanggung',desc:'Program kemitraan petani diperluas untuk memastikan kualitas bahan baku yang berkelanjutan.'},
+];
+
+// ── SCROLL REVEAL ──────────────────────────────────────────────────────
+function useReveal(){
+  useEffect(()=>{
+    const els=document.querySelectorAll('.reveal');
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach((e,i)=>{
+        if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*70);
+      });
+    },{threshold:0.1});
+    els.forEach(el=>obs.observe(el));
+    return()=>obs.disconnect();
+  });
+}
+
+// ── TOP BAR ────────────────────────────────────────────────────────────
+function TopBar(){
+  return(
+    <div id="topbar">
+      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
+        <span>📧 contact@goldenleaf.co.id &nbsp;|&nbsp; 📞 +62 341 880 2449</span>
+        <span>🇮🇩 &nbsp;Roll Your Own Finest Tobacco Since 2010</span>
+      </div>
+    </div>
+  );
+}
+
+// ── NAVBAR ─────────────────────────────────────────────────────────────
+function Navbar({cartCount,onCartOpen,activePage,setPage}){
+  const [scrolled,setScrolled]=useState(false);
+  const [mobileOpen,setMobileOpen]=useState(false);
+  useEffect(()=>{
+    const h=()=>setScrolled(window.scrollY>40);
+    window.addEventListener('scroll',h);
+    return()=>window.removeEventListener('scroll',h);
+  },[]);
+
+  const navItems=[
+    {label:'BERANDA',page:'beranda'},
+    {label:'INFORMASI PERUSAHAAN',page:'tentang',children:[
+      {label:'Rekam Jejak Perseroan',page:'rekam-jejak'},
+      {label:'Profil Perusahaan',page:'tentang'},
+      {label:'Visi & Misi',page:'visi-misi'},
+      {label:'Manajemen & Tata Kelola',page:'manajemen'},
+      {label:'Sertifikasi & Penghargaan',page:'sertifikasi'},
+    ]},
+    {label:'PRODUK',page:'produk'},
+    {label:'MEDIA',page:'media',children:[
+      {label:'Berita',page:'berita'},
+      {label:'Referensi',page:'referensi'},
+    ]},
+    {label:'KONTAK',page:'kontak'},
+  ];
+
+  return(
+    <nav id="navbar" className={scrolled?'scrolled':''} style={{borderBottom:'3px solid #8B1A1A'}}>
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex items-center justify-between" style={{height:'68px'}}>
+          {/* Logo */}
+          <button onClick={()=>setPage('beranda')} className="flex items-center gap-3" style={{background:'none',border:'none',cursor:'pointer',padding:0}}>
+            <div style={{width:'48px',height:'48px',background:'linear-gradient(135deg,#8B1A1A,#C8A96E)',borderRadius:'4px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.4rem',flexShrink:0}}>🍃</div>
+            <div style={{textAlign:'left'}}>
+              <div style={{fontFamily:'Merriweather,serif',fontSize:'1.15rem',fontWeight:'700',color:'#8B1A1A',lineHeight:1.1}}>PT Golden Leaf Tbk.</div>
+              <div style={{fontSize:'0.62rem',letterSpacing:'0.2em',color:'#C8A96E',textTransform:'uppercase',fontWeight:'600'}}>Roll Your Own Tobacco</div>
+            </div>
+          </button>
+
+          {/* Desktop nav */}
+          <div className="hidden md:flex items-center h-full">
+            {navItems.map(item=>(
+              <div key={item.label} className="nav-item h-full flex items-center">
+                <button
+                  onClick={()=>setPage(item.page)}
+                  className="px-4 h-full flex items-center"
+                  style={{
+                    background:'none',border:'none',cursor:'pointer',
+                    fontSize:'0.76rem',fontWeight:'600',letterSpacing:'0.08em',
+                    color:activePage===item.page?'#8B1A1A':'#333',
+                    borderBottom:activePage===item.page?'3px solid #8B1A1A':'3px solid transparent',
+                    transition:'all .2s',
+                  }}
+                  onMouseEnter={e=>{e.currentTarget.style.color='#8B1A1A';}}
+                  onMouseLeave={e=>{if(activePage!==item.page)e.currentTarget.style.color='#333';}}
+                >
+                  {item.label} {item.children&&<span style={{marginLeft:'4px',fontSize:'0.6rem'}}>▾</span>}
+                </button>
+                {item.children&&(
+                  <div className="dropdown">
+                    {item.children.map(c=>(
+                      <a key={c.label} href="#" onClick={e=>{e.preventDefault();setPage(c.page);}}>{c.label}</a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Cart + mobile toggle */}
+          <div className="flex items-center gap-3">
+            <button onClick={onCartOpen}
+              style={{position:'relative',background:'#8B1A1A',border:'none',color:'#fff',width:'40px',height:'40px',borderRadius:'2px',cursor:'pointer',fontSize:'1.1rem',display:'flex',alignItems:'center',justifyContent:'center'}}>
+              🛒
+              {cartCount>0&&(
+                <span style={{position:'absolute',top:'-6px',right:'-6px',background:'#C8A96E',color:'#1a1a1a',borderRadius:'50%',width:'18px',height:'18px',fontSize:'0.65rem',fontWeight:'700',display:'flex',alignItems:'center',justifyContent:'center'}}>
+                  {cartCount}
+                </span>
+              )}
+            </button>
+            <button className="md:hidden" onClick={()=>setMobileOpen(!mobileOpen)}
+              style={{background:'none',border:'1px solid #ddd',padding:'6px 10px',cursor:'pointer',fontSize:'1rem'}}>
+              {mobileOpen?'✕':'☰'}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        <div className={`mobile-menu ${mobileOpen?'open':''}`}>
+          {navItems.map(item=>(
+            <a key={item.label} href="#" className={`mobile-link ${activePage===item.page?'active':''}`}
+              onClick={e=>{e.preventDefault();setPage(item.page);setMobileOpen(false);}}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// ── HERO SLIDER ────────────────────────────────────────────────────────
+function HeroSlider({setPage}){
+  const [cur,setCur]=useState(0);
+  const [animKey,setAnimKey]=useState(0);
+  const timerRef=useRef(null);
+
+  const go=useCallback(idx=>{
+    setCur((idx+slides.length)%slides.length);
+    setAnimKey(k=>k+1);
+  },[]);
+
+  useEffect(()=>{
+    timerRef.current=setInterval(()=>go(cur+1),5000);
+    return()=>clearInterval(timerRef.current);
+  },[cur,go]);
+
+  return(
+    <div className="slider-container">
+      {slides.map((s,i)=>(
+        <div key={i} className={`slide ${i===cur?'active':''}`}>
+          <div className="slide-bg" style={{background:s.bg}}/>
+          <div className="slide-overlay"/>
+          {i===cur&&(
+            <div className="slide-content" key={animKey} style={{animation:'fadeSlide .8s ease forwards'}}>
+              <div className="slide-eyebrow">{s.eyebrow}</div>
+              <div className="slide-title">{s.title}</div>
+              <div className="slide-sub">{s.sub}</div>
+              <button
+                onClick={()=>setPage(s.link)}
+                style={{background:'#C8A96E',color:'#1a1a1a',border:'none',padding:'12px 28px',fontWeight:'700',fontSize:'0.8rem',letterSpacing:'0.12em',textTransform:'uppercase',cursor:'pointer',borderRadius:'2px',transition:'all .2s'}}
+                onMouseEnter={e=>{e.currentTarget.style.background='#fff';}}
+                onMouseLeave={e=>{e.currentTarget.style.background='#C8A96E';}}
+              >
+                {s.cta} →
+              </button>
+            </div>
+          )}
+        </div>
+      ))}
+      <button className="slider-arrow slider-prev" onClick={()=>go(cur-1)}>‹</button>
+      <button className="slider-arrow slider-next" onClick={()=>go(cur+1)}>›</button>
+      <div className="slider-nav">
+        {slides.map((_,i)=>(
+          <button key={i} className={`slider-dot ${i===cur?'active':''}`} onClick={()=>go(i)}/>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── BERANDA (HOME) ─────────────────────────────────────────────────────
+function Beranda({onAdd,setPage}){
+  useReveal();
+  return(
+    <div>
+      <HeroSlider setPage={setPage}/>
+
+      {/* Stats strip */}
+      <div className="stats-strip">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4">
+            {[['70+','Tahun Berdiri'],['80%','Pangsa Pasar Nasional'],['50.000+','Pelanggan Aktif'],['12','Negara Ekspor']].map(([n,l])=>(
+              <div key={l} className="stat-item" style={{borderRight:'1px solid rgba(255,255,255,0.1)'}}>
+                <div className="stat-number">{n}</div>
+                <div className="stat-label">{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* About section */}
+      <section className="py-16" style={{background:'#fff'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="reveal">
+              <div className="section-divider"/>
+              <h2 className="section-title">PT Golden Leaf Tbk.</h2>
+              <p style={{color:'#555',lineHeight:'1.9',fontSize:'0.92rem',marginBottom:'16px'}}>
+                PT Golden Leaf Tbk. atau Golden Leaf atau Perseroan adalah perusahaan manufaktur yang memproduksi dan menjual tembakau iris (rokok gulung, tembakau tingwe, tembakau shag atau tembakau linting sendiri) dalam kemasan dengan segel pita cukai negara, yang penjualannya dalam lebih dari satu dekade terakhir terus bertumbuh dan meraih kepercayaan konsumen nasional di industri tembakau iris.
+              </p>
+              <p style={{color:'#555',lineHeight:'1.9',fontSize:'0.92rem',marginBottom:'24px'}}>
+                Dengan rekam jejak kinerja yang terpercaya, Perseroan senantiasa memanjakan konsumen dengan mengutamakan produk berkualitas unggul, dimana kepuasan pelanggan dalam menikmati produk tembakau iris adalah yang utama. Dalam produksinya, Perseroan menggunakan bahan baku nasional — tembakau berkualitas pilihan dari Temanggung, Madura, Lombok, dan Sumatera.
+              </p>
+              <button onClick={()=>setPage('tentang')}
+                style={{background:'#8B1A1A',color:'#fff',border:'none',padding:'12px 28px',fontWeight:'600',fontSize:'0.8rem',letterSpacing:'0.1em',textTransform:'uppercase',cursor:'pointer',borderRadius:'2px'}}>
+                Baca Lebih Lanjut
+              </button>
+            </div>
+            <div className="reveal" style={{transitionDelay:'0.15s'}}>
+              <div className="about-image">
+                <div style={{background:'linear-gradient(135deg,#8B1A1A 0%,#C8A96E 50%,#3d1a00 100%)',borderRadius:'4px',height:'360px',display:'flex',alignItems:'center',justifyContent:'center',position:'relative',overflow:'hidden'}}>
+                  <div style={{position:'absolute',inset:0,backgroundImage:'radial-gradient(circle at 30% 30%,rgba(255,255,255,0.1) 0%,transparent 60%)'}}/>
+                  <div style={{textAlign:'center',color:'#fff',zIndex:1}}>
+                    <div style={{fontSize:'5rem',filter:'drop-shadow(0 4px 16px rgba(0,0,0,0.3))'}}>🍃</div>
+                    <div style={{fontFamily:'Merriweather,serif',fontSize:'2rem',fontWeight:'700',marginTop:'12px',color:'#C8A96E',letterSpacing:'0.1em'}}>GOLDEN LEAF</div>
+                    <div style={{fontSize:'0.78rem',letterSpacing:'0.3em',opacity:0.8,marginTop:'4px'}}>PREMIUM TOBACCO EST. 2010</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section style={{background:'#FDF8F0',padding:'64px 0'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-end justify-between mb-10">
+            <div className="reveal">
+              <div className="section-divider"/>
+              <h2 className="section-title">Produk Unggulan</h2>
+              <p style={{color:'#666',fontSize:'0.87rem'}}>Tembakau iris pilihan dengan kualitas terjamin dan harga terjangkau</p>
+            </div>
+            <button onClick={()=>setPage('produk')}
+              className="reveal hidden md:block"
+              style={{background:'none',border:'1px solid #8B1A1A',color:'#8B1A1A',padding:'10px 22px',fontSize:'0.78rem',fontWeight:'600',letterSpacing:'0.1em',textTransform:'uppercase',cursor:'pointer',borderRadius:'2px',transitionDelay:'0.1s'}}>
+              Lihat Semua →
+            </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {products.slice(0,8).map((p,i)=>(
+              <div key={p.id} className="reveal" style={{transitionDelay:`${i*0.06}s`}}>
+                <ProductCard product={p} onAdd={onAdd}/>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Us */}
+      <section style={{padding:'64px 0',background:'#fff'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-12 reveal">
+            <div className="section-divider mx-auto"/>
+            <h2 className="section-title">Mengapa Golden Leaf?</h2>
+          </div>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              {icon:'🌿',title:'Bahan Baku Pilihan',desc:'Daun tembakau dipilih langsung dari petani terpercaya di Temanggung, Madura, dan Lombok.'},
+              {icon:'⚙️',title:'Proses Terstandar',desc:'Fermentasi dan pengeringan dengan standar kualitas ketat untuk hasil yang konsisten setiap batch.'},
+              {icon:'🏅',title:'Bersertifikasi',desc:'Produk telah mendapatkan berbagai sertifikasi mutu nasional dan internasional.'},
+              {icon:'🚚',title:'Distribusi Nasional',desc:'Jaringan distribusi ke seluruh Indonesia dan ekspor ke 12 negara di Asia, Eropa, dan Timur Tengah.'},
+            ].map((item,i)=>(
+              <div key={item.title} className="reveal text-center" style={{transitionDelay:`${i*0.1}s`}}>
+                <div style={{fontSize:'2.5rem',marginBottom:'14px'}}>{item.icon}</div>
+                <h4 style={{fontFamily:'Merriweather,serif',fontSize:'0.95rem',color:'#8B1A1A',marginBottom:'8px',fontWeight:'700'}}>{item.title}</h4>
+                <p style={{fontSize:'0.82rem',color:'#666',lineHeight:'1.7'}}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* News */}
+      <section style={{background:'#f8f4ee',padding:'64px 0'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-10">
+            <div className="md:col-span-2">
+              <div className="reveal">
+                <div className="section-divider"/>
+                <h2 className="section-title">Berita Terbaru</h2>
+              </div>
+              <div className="mt-6">
+                {news.map((n,i)=>(
+                  <div key={n.title} className="reveal news-card" style={{transitionDelay:`${i*0.08}s`}}>
+                    <div className="news-date">
+                      <div className="news-date-day">{n.day}</div>
+                      <div style={{fontSize:'0.65rem',opacity:0.85}}>{n.month}</div>
+                      <div style={{fontSize:'0.65rem',opacity:0.65}}>{n.year}</div>
+                    </div>
+                    <div>
+                      <h4 style={{fontWeight:'600',fontSize:'0.88rem',color:'#1a1a1a',marginBottom:'5px',lineHeight:'1.5'}}>{n.title}</h4>
+                      <p style={{fontSize:'0.8rem',color:'#666',lineHeight:'1.6'}}>{n.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="reveal" style={{transitionDelay:'0.2s'}}>
+              <div className="section-divider"/>
+              <h3 style={{fontFamily:'Merriweather,serif',fontSize:'1.1rem',color:'#8B1A1A',marginBottom:'16px',fontWeight:'700'}}>Kategori Produk</h3>
+              <div>
+                {categories.filter(c=>c.id!=='all').map(c=>(
+                  <a key={c.id} href="#" className="cat-link"
+                    onClick={e=>{e.preventDefault();}}
+                    style={{display:'block',padding:'8px 0',fontSize:'0.83rem',color:'#444',borderBottom:'1px solid #e8e0d5',textDecoration:'none'}}>
+                    {c.label}
+                  </a>
+                ))}
+              </div>
+              <div style={{marginTop:'28px',background:'#8B1A1A',padding:'24px',borderRadius:'2px',color:'#fff',textAlign:'center'}}>
+                <div style={{fontSize:'1.5rem',marginBottom:'8px'}}>💬</div>
+                <div style={{fontFamily:'Merriweather,serif',fontSize:'1rem',fontWeight:'700',marginBottom:'8px'}}>Ada Pertanyaan?</div>
+                <div style={{fontSize:'0.78rem',opacity:0.85,marginBottom:'16px',lineHeight:'1.6'}}>Hubungi kami langsung via WhatsApp untuk info produk & pemesanan</div>
+                <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer"
+                  style={{display:'block',background:'#25D366',color:'#fff',padding:'10px',fontSize:'0.78rem',fontWeight:'700',letterSpacing:'0.1em',textTransform:'uppercase',textDecoration:'none',borderRadius:'2px'}}>
+                  Chat WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ── PRODUCT CARD ───────────────────────────────────────────────────────
+function ProductCard({product,onAdd}){
+  const [added,setAdded]=useState(false);
+  function handle(){
+    setAdded(true);
+    onAdd(product);
+    setTimeout(()=>setAdded(false),1600);
+  }
+  return(
+    <div className="product-card">
+      <div style={{background:'#f8f4ee',height:'180px',display:'flex',alignItems:'center',justifyContent:'center',position:'relative',overflow:'hidden'}}>
+        {product.badge&&(
+          <span style={{position:'absolute',top:'8px',left:'8px',background:product.badge==='Promo'?'#c0392b':product.badge==='Premium'?'#8B1A1A':product.badge==='Ekspor'?'#1a5276':product.badge==='New'?'#145a32':'#8B1A1A',color:'#fff',fontSize:'0.62rem',fontWeight:'700',letterSpacing:'0.08em',padding:'3px 8px',borderRadius:'1px',textTransform:'uppercase'}}>
+            {product.badge}
+          </span>
+        )}
+        <span style={{fontSize:'4rem',filter:'drop-shadow(0 4px 12px rgba(0,0,0,0.1))'}}>{product.emoji}</span>
+      </div>
+      <div className="product-card-body">
+        <div className="product-card-title">{product.name}</div>
+        <div className="product-card-weight">{product.weight}</div>
+        <div style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:'4px'}}>
+          <span className="product-card-price">{fmt(product.price)}</span>
+          {product.orig&&<span className="product-card-orig">{fmt(product.orig)}</span>}
+        </div>
+        <p style={{fontSize:'0.73rem',color:'#888',marginTop:'6px',lineHeight:'1.5',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden'}}>{product.desc}</p>
+        <button className={`add-cart-btn ${added?'added':''}`} onClick={handle}>
+          {added?'✓ Ditambahkan':'+ Keranjang'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── PRODUK PAGE ────────────────────────────────────────────────────────
+function ProdukPage({onAdd}){
+  const [activeCat,setActiveCat]=useState('all');
+  useReveal();
+  const filtered=activeCat==='all'?products:products.filter(p=>p.cat===activeCat);
+  return(
+    <div>
+      <div className="breadcrumb">
+        <div className="max-w-7xl mx-auto px-4">
+          <a href="#">Beranda</a> &rsaquo; <span style={{color:'#333'}}>Produk</span>
+        </div>
+      </div>
+      <div style={{background:'#8B1A1A',padding:'40px 0'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <h1 style={{fontFamily:'Merriweather,serif',color:'#fff',fontSize:'2rem',fontWeight:'700'}}>PRODUK</h1>
+          <div style={{color:'rgba(255,255,255,0.7)',fontSize:'0.83rem',marginTop:'4px'}}>Tembakau Iris Premium Golden Leaf</div>
+        </div>
+      </div>
+      <div style={{background:'#FDF8F0',padding:'48px 0'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid md:grid-cols-4 gap-8">
+            {/* Sidebar */}
+            <aside>
+              <div className="sidebar-section">
+                <div className="sidebar-title">Kategori Produk</div>
+                {categories.map(c=>(
+                  <a key={c.id} href="#" className="cat-link"
+                    onClick={e=>{e.preventDefault();setActiveCat(c.id);}}
+                    style={{color:activeCat===c.id?'#8B1A1A':'#444',fontWeight:activeCat===c.id?'700':'400'}}>
+                    {c.label}
+                    <span>{activeCat==='all'?products.length:products.filter(p=>c.id==='all'||p.cat===c.id).length}</span>
+                  </a>
+                ))}
+              </div>
+              <div style={{background:'#8B1A1A',padding:'20px',borderRadius:'2px',color:'#fff'}}>
+                <div style={{fontFamily:'Merriweather,serif',fontSize:'0.9rem',fontWeight:'700',marginBottom:'8px'}}>Pemesanan via WA</div>
+                <p style={{fontSize:'0.75rem',opacity:0.85,lineHeight:'1.6',marginBottom:'12px'}}>Tambahkan produk ke keranjang dan checkout langsung via WhatsApp.</p>
+                <div style={{fontSize:'0.8rem',fontWeight:'700',color:'#C8A96E'}}>+62 817-7980-2449</div>
+              </div>
+            </aside>
+            {/* Grid */}
+            <div className="md:col-span-3">
+              <div style={{marginBottom:'16px',fontSize:'0.83rem',color:'#666'}}>
+                Menampilkan {filtered.length} dari {products.length} produk
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                {filtered.map((p,i)=>(
+                  <div key={p.id} className="reveal" style={{transitionDelay:`${i*0.05}s`}}>
+                    <ProductCard product={p} onAdd={onAdd}/>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── TENTANG PAGE ───────────────────────────────────────────────────────
+function TentangPage(){
+  useReveal();
+  return(
+    <div>
+      <div className="breadcrumb">
+        <div className="max-w-7xl mx-auto px-4">
+          <a href="#">Beranda</a> &rsaquo; <span>Informasi Perusahaan</span>
+        </div>
+      </div>
+      <div style={{background:'#8B1A1A',padding:'40px 0'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <h1 style={{fontFamily:'Merriweather,serif',color:'#fff',fontSize:'2rem',fontWeight:'700'}}>PROFIL PERUSAHAAN</h1>
+        </div>
+      </div>
+      <div style={{background:'#fff',padding:'56px 0'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
+            <div className="reveal">
+              <div className="section-divider"/>
+              <h2 className="section-title">Tentang Golden Leaf</h2>
+              <p style={{color:'#555',lineHeight:'1.9',fontSize:'0.92rem',marginBottom:'14px'}}>
+                PT Golden Leaf Tbk. adalah perusahaan manufaktur tembakau iris yang berdiri sejak tahun 2010 di Malang, Jawa Timur. Perseroan memproduksi dan menjual tembakau iris (rokok gulung, tembakau tingwe, tembakau shag) dalam kemasan resmi bersegel pita cukai negara.
+              </p>
+              <p style={{color:'#555',lineHeight:'1.9',fontSize:'0.92rem',marginBottom:'14px'}}>
+                Dengan rekam jejak lebih dari satu dekade, Golden Leaf telah membangun kepercayaan konsumen dari Sabang hingga Merauke. Menggunakan bahan baku pilihan dari petani mitra terpercaya di sentra tembakau terbaik Indonesia: Temanggung, Madura, Lombok, dan Deli Sumatera.
+              </p>
+              <p style={{color:'#555',lineHeight:'1.9',fontSize:'0.92rem'}}>
+                Perseroan mengandalkan merek-merek kenamaan yang telah menemani konsumen setia selama lebih dari 10 tahun: <strong>'Rajangan Emas'</strong>, <strong>'Daun Emas'</strong>, <strong>'Kuda Emas'</strong>, dan <strong>'Manna Gold'</strong>.
+              </p>
+            </div>
+            <div className="reveal" style={{transitionDelay:'0.15s'}}>
+              <div style={{background:'linear-gradient(135deg,#8B1A1A,#C8A96E)',borderRadius:'4px',padding:'36px',color:'#fff'}}>
+                <div style={{fontSize:'3rem',marginBottom:'16px'}}>🏭</div>
+                <h3 style={{fontFamily:'Merriweather,serif',fontSize:'1.2rem',marginBottom:'12px'}}>Fasilitas Produksi</h3>
+                <ul style={{fontSize:'0.83rem',lineHeight:'2',opacity:0.9}}>
+                  <li>✓ Pabrik di Malang, Jawa Timur — 12.000 m²</li>
+                  <li>✓ Kapasitas produksi 500 ton/tahun</li>
+                  <li>✓ 300+ tenaga kerja terlatih</li>
+                  <li>✓ Lab QC berstandar internasional</li>
+                  <li>✓ Cold storage untuk aging tembakau</li>
+                  <li>✓ Packaging line otomatis modern</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Visi Misi */}
+          <div className="reveal mb-12">
+            <div className="section-divider"/>
+            <h2 className="section-title">Visi & Misi</h2>
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="vm-card">
+                <h4>🎯 Visi</h4>
+                <p style={{fontSize:'0.88rem',color:'#555',lineHeight:'1.8'}}>
+                  Menjadi perusahaan tembakau iris terkemuka di Asia Tenggara yang mengutamakan kualitas produk, kepuasan pelanggan, dan keberlanjutan lingkungan.
+                </p>
+              </div>
+              <div className="vm-card">
+                <h4>🚀 Misi</h4>
+                <ul style={{fontSize:'0.85rem',color:'#555',lineHeight:'2'}}>
+                  <li>• Memproduksi tembakau iris berkualitas tinggi dengan harga terjangkau</li>
+                  <li>• Memberdayakan petani tembakau lokal melalui kemitraan adil</li>
+                  <li>• Mengembangkan pasar ekspor yang berkelanjutan</li>
+                  <li>• Menerapkan standar produksi ramah lingkungan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Timeline */}
+          <div className="reveal">
+            <div className="section-divider"/>
+            <h2 className="section-title">Rekam Jejak Perseroan</h2>
+            <div style={{marginTop:'24px',position:'relative'}}>
+              <div style={{position:'absolute',left:'20px',top:0,bottom:0,width:'2px',background:'#e8e0d5'}}/>
+              {[
+                {year:'2010',text:'Perusahaan didirikan di Malang dengan kapasitas produksi awal 50 ton/tahun'},
+                {year:'2013',text:'Ekspansi pabrik dan peluncuran merek Rajangan Emas yang langsung meraih respon positif'},
+                {year:'2016',text:'Meraih sertifikasi ISO 9001:2015 untuk sistem manajemen mutu'},
+                {year:'2019',text:'Mulai ekspor perdana ke Malaysia dan Singapura'},
+                {year:'2021',text:'Peluncuran lini premium Kasturi Reserve dan Oriental Blend'},
+                {year:'2024',text:'Ekspansi ke 12 negara, kapasitas produksi mencapai 500 ton/tahun'},
+              ].map((item,i)=>(
+                <div key={item.year} className="flex gap-6 mb-6 pl-10" style={{position:'relative'}}>
+                  <div style={{position:'absolute',left:'14px',top:'4px',width:'12px',height:'12px',borderRadius:'50%',background:'#8B1A1A',border:'2px solid #C8A96E'}}/>
+                  <div>
+                    <div style={{fontFamily:'Merriweather,serif',fontSize:'0.95rem',color:'#8B1A1A',fontWeight:'700',marginBottom:'4px'}}>{item.year}</div>
+                    <div style={{fontSize:'0.85rem',color:'#555',lineHeight:'1.6'}}>{item.text}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── KONTAK PAGE ────────────────────────────────────────────────────────
+function KontakPage(){
+  useReveal();
+  return(
+    <div>
+      <div className="breadcrumb">
+        <div className="max-w-7xl mx-auto px-4">
+          <a href="#">Beranda</a> &rsaquo; <span>Kontak</span>
+        </div>
+      </div>
+      <div style={{background:'#8B1A1A',padding:'40px 0'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <h1 style={{fontFamily:'Merriweather,serif',color:'#fff',fontSize:'2rem',fontWeight:'700'}}>KONTAK</h1>
+        </div>
+      </div>
+      <div style={{padding:'56px 0',background:'#fff'}}>
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            {[
+              {icon:'📍',title:'Alamat',info:['PT Golden Leaf Tbk.','Jl. Raya Tembakau No. 14','Malang-65122, Jawa Timur','Indonesia']},
+              {icon:'📞',title:'Telepon',info:['+62 341 880-2449','+62 817-7980-2449 (WA)','Senin–Sabtu: 08.00–17.00']},
+              {icon:'📧',title:'Email',info:['info@goldenleaf.co.id','order@goldenleaf.co.id']},
+            ].map((c,i)=>(
+              <div key={c.title} className="contact-card reveal" style={{transitionDelay:`${i*0.1}s`}}>
+                <div className="contact-icon">{c.icon}</div>
+                <h4>{c.title}</h4>
+                {c.info.map(l=><p key={l}>{l}</p>)}
+              </div>
+            ))}
+          </div>
+
+          <div className="reveal">
+            <div style={{background:'linear-gradient(135deg,#8B1A1A,#6B1212)',borderRadius:'4px',padding:'48px',textAlign:'center',color:'#fff'}}>
+              <div style={{fontSize:'3rem',marginBottom:'16px'}}>💬</div>
+              <h2 style={{fontFamily:'Merriweather,serif',fontSize:'1.8rem',fontWeight:'700',marginBottom:'10px'}}>Pesan via WhatsApp</h2>
+              <p style={{opacity:0.85,fontSize:'0.92rem',lineHeight:'1.8',marginBottom:'28px',maxWidth:'480px',margin:'0 auto 28px'}}>
+                Cara paling mudah dan cepat untuk memesan produk Golden Leaf. Tambahkan produk ke keranjang, klik checkout, dan pesan akan langsung terkirim ke WhatsApp kami secara otomatis.
+              </p>
+              <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer"
+                style={{display:'inline-flex',alignItems:'center',gap:'8px',background:'#25D366',color:'#fff',padding:'14px 36px',fontWeight:'700',fontSize:'0.88rem',letterSpacing:'0.1em',textTransform:'uppercase',textDecoration:'none',borderRadius:'2px',boxShadow:'0 4px 16px rgba(0,0,0,0.2)'}}>
+                <span style={{fontSize:'1.1rem'}}>💬</span> Chat Sekarang
+              </a>
+              <div style={{marginTop:'16px',fontSize:'0.78rem',opacity:0.65}}>+62 817-7980-2449</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── CART DRAWER ────────────────────────────────────────────────────────
+function CartDrawer({cart,setCart,isOpen,onClose}){
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+
+  function updateQty(id,delta){
+    setCart(prev=>prev.map(i=>i.id===id?{...i,qty:Math.max(0,i.qty+delta)}:i).filter(i=>i.qty>0));
+  }
+
+  function checkout(){
+    if(cart.length===0)return;
+    const lines=cart.map(i=>`• ${i.name} (${i.weight}) x${i.qty} = ${fmt(i.price*i.qty)}`).join('\n');
+    const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+    const msg=encodeURIComponent(`Halo Golden Leaf! 🍃\n\nSaya ingin memesan produk berikut:\n\n${lines}\n\n*TOTAL: ${fmt(total)}*\n\nMohon konfirmasi ketersediaan stok dan info ongkos kirim.\n\nTerima kasih! 🙏`);
+    window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');
+  }
+
+  return(
+    <>
+      <div className={`cart-overlay ${isOpen?'open':''}`} onClick={onClose}/>
+      <div className={`cart-drawer ${isOpen?'open':''}`}>
+        <div className="cart-header">
+          <h3>🛒 KERANJANG BELANJA</h3>
+          <button className="cart-close" onClick={onClose}>✕</button>
+        </div>
+        <div className="cart-items">
+          {cart.length===0?(
+            <div style={{textAlign:'center',padding:'60px 0',color:'#aaa'}}>
+              <div style={{fontSize:'3rem',marginBottom:'12px',opacity:.4}}>🛒</div>
+              <div style={{fontWeight:'500',marginBottom:'6px'}}>Keranjang Kosong</div>
+              <div style={{fontSize:'0.78rem'}}>Tambahkan produk untuk mulai berbelanja</div>
+            </div>
+          ):cart.map(item=>(
+            <div key={item.id} className="cart-item">
+              <div className="cart-item-img">{item.emoji}</div>
+              <div className="cart-item-info">
+                <div className="cart-item-name">{item.name}</div>
+                <div className="cart-item-weight">{item.weight}</div>
+                <div className="cart-item-price">{fmt(item.price)}</div>
+                <div className="qty-control">
+                  <button className="qty-btn" onClick={()=>updateQty(item.id,-1)}>−</button>
+                  <span className="qty-num">{item.qty}</span>
+                  <button className="qty-btn" onClick={()=>updateQty(item.id,1)}>+</button>
+                  <span style={{marginLeft:'8px',fontSize:'0.78rem',color:'#888'}}>{fmt(item.price*item.qty)}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        {cart.length>0&&(
+          <div className="cart-footer">
+            <div className="cart-total-row">
+              <span className="cart-total-label">SUBTOTAL</span>
+              <span className="cart-total-amount">{fmt(total)}</span>
+            </div>
+            <div className="cart-note">
+              📋 Setelah klik tombol di bawah, WhatsApp akan terbuka dengan pesan otomatis berisi detail pesanan Anda. Ongkos kirim akan dikonfirmasi oleh tim kami.
+            </div>
+            <button className="checkout-btn" onClick={checkout}>
+              <span style={{fontSize:'1.1rem'}}>💬</span>
+              CHECKOUT VIA WHATSAPP
+            </button>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+// ── TOAST ──────────────────────────────────────────────────────────────
+function Toast({message,onDone}){
+  const [out,setOut]=useState(false);
+  useEffect(()=>{
+    const t1=setTimeout(()=>setOut(true),2400);
+    const t2=setTimeout(onDone,2800);
+    return()=>{clearTimeout(t1);clearTimeout(t2);};
+  },[]);
+  return(
+    <div className={`toast ${out?'out':''}`}>
+      ✓ {message}
+    </div>
+  );
+}
+
+// ── FOOTER ─────────────────────────────────────────────────────────────
+function Footer({setPage}){
+  return(
+    <footer>
+      <div style={{borderTop:'3px solid #8B1A1A'}}/>
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="grid md:grid-cols-4 gap-8">
+          <div>
+            <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'16px'}}>
+              <div style={{width:'40px',height:'40px',background:'linear-gradient(135deg,#8B1A1A,#C8A96E)',borderRadius:'3px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.2rem'}}>🍃</div>
+              <div>
+                <div style={{fontFamily:'Merriweather,serif',color:'#C8A96E',fontWeight:'700',fontSize:'1rem'}}>Golden Leaf</div>
+                <div style={{fontSize:'0.6rem',color:'#888',letterSpacing:'0.2em'}}>PREMIUM TOBACCO</div>
+              </div>
+            </div>
+            <p style={{fontSize:'0.8rem',color:'#888',lineHeight:'1.8',marginBottom:'12px'}}>
+              PT Golden Leaf Tbk.<br/>
+              Jl. Raya Tembakau No. 14<br/>
+              Malang-65122, Jawa Timur<br/>
+              Indonesia
+            </p>
+            <div style={{fontSize:'0.8rem',color:'#aaa'}}>
+              <div>📞 +62 341 880-2449</div>
+              <div>📧 info@goldenleaf.co.id</div>
+            </div>
+          </div>
+          <div>
+            <h5 className="footer-widget" style={{fontFamily:'Open Sans',letterSpacing:'0.15em',color:'#C8A96E',fontSize:'0.75rem',borderBottom:'1px solid #333',paddingBottom:'10px',marginBottom:'14px'}}>INFORMASI PERUSAHAAN</h5>
+            {['Rekam Jejak Perseroan','Profil Perusahaan','Visi & Misi','Manajemen & Tata Kelola','Sertifikasi & Penghargaan'].map(l=>(
+              <a key={l} href="#" className="footer-link" onClick={e=>{e.preventDefault();setPage('tentang');}}>{l}</a>
+            ))}
+          </div>
+          <div>
+            <h5 style={{letterSpacing:'0.15em',color:'#C8A96E',fontSize:'0.75rem',borderBottom:'1px solid #333',paddingBottom:'10px',marginBottom:'14px'}}>PRODUK</h5>
+            {categories.map(c=>(
+              <a key={c.id} href="#" className="footer-link" onClick={e=>{e.preventDefault();setPage('produk');}}>{c.label}</a>
+            ))}
+          </div>
+          <div>
+            <h5 style={{letterSpacing:'0.15em',color:'#C8A96E',fontSize:'0.75rem',borderBottom:'1px solid #333',paddingBottom:'10px',marginBottom:'14px'}}>HUBUNGI KAMI</h5>
+            <div style={{background:'#25D366',borderRadius:'2px',padding:'12px',marginBottom:'12px'}}>
+              <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer"
+                style={{color:'#fff',textDecoration:'none',fontSize:'0.82rem',fontWeight:'700',display:'flex',alignItems:'center',gap:'6px'}}>
+                <span>💬</span> WhatsApp: +62 817-7980-2449
+              </a>
+            </div>
+            <p style={{fontSize:'0.75rem',color:'#666',lineHeight:'1.7'}}>
+              Pemesanan & pertanyaan produk via WhatsApp. Respon cepat Senin–Sabtu 08.00–17.00 WIB.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <div>Copyright © 2024 PT Golden Leaf Tbk. | Roll Your Own Tobacco</div>
+        <div style={{marginTop:'4px',fontSize:'0.7rem',color:'#555'}}>⚠️ Peringatan: Merokok Membahayakan Kesehatan. 18+</div>
+      </div>
+    </footer>
+  );
+}
+
+// ── APP ────────────────────────────────────────────────────────────────
+function App(){
+  const [page,setPage]=useState('beranda');
+  const [cart,setCart]=useState([]);
+  const [cartOpen,setCartOpen]=useState(false);
+  const [toast,setToast]=useState(null);
+
+  useEffect(()=>{
+    window.scrollTo({top:0,behavior:'smooth'});
+  },[page]);
+
+  function addToCart(product){
+    setCart(prev=>{
+      const ex=prev.find(i=>i.id===product.id);
+      if(ex)return prev.map(i=>i.id===product.id?{...i,qty:i.qty+1}:i);
+      return[...prev,{...product,qty:1}];
+    });
+    setToast(`${product.name} ditambahkan ke keranjang`);
+  }
+
+  const cartCount=cart.reduce((s,i)=>s+i.qty,0);
+
+  const renderPage=()=>{
+    switch(page){
+      case 'produk': return <ProdukPage onAdd={addToCart}/>;
+      case 'tentang':
+      case 'rekam-jejak':
+      case 'visi-misi':
+      case 'manajemen':
+      case 'sertifikasi': return <TentangPage/>;
+      case 'kontak': return <KontakPage/>;
+      case 'berita':
+      case 'referensi':
+      case 'media': return <KontakPage/>;
+      default: return <Beranda onAdd={addToCart} setPage={setPage}/>;
+    }
+  };
+
+  return(
+    <>
+      <TopBar/>
+      <Navbar cartCount={cartCount} onCartOpen={()=>setCartOpen(true)} activePage={page} setPage={setPage}/>
+      <main>{renderPage()}</main>
+      <Footer setPage={setPage}/>
+      <CartDrawer cart={cart} setCart={setCart} isOpen={cartOpen} onClose={()=>setCartOpen(false)}/>
+      {toast&&<Toast message={toast} onDone={()=>setToast(null)}/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+<style>
+@keyframes fadeSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</body>
+</html>
